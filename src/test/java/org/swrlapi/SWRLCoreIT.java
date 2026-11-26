@@ -343,8 +343,9 @@ public class SWRLCoreIT extends IntegrationTestBase
     SQWRLResult result = queryEngine.runSQWRLQuery("q1", "hasValue(p1, ?value) -> sqwrl:select(?value)");
 
     Assert.assertTrue(result.next());
-    Assert.assertTrue(result.getLiteral("value").isRDFPlainLiteral());
-    Assert.assertEquals(value, result.getLiteral("value").getRDFPlainLiteral());
+    // OWLAPI 5 normalizes language-free rdf:PlainLiteral values to xsd:string (RDF 1.1).
+    Assert.assertEquals(OWL2Datatype.XSD_STRING.getIRI(), result.getLiteral("value").getOWLLiteral().getDatatype().getIRI());
+    Assert.assertEquals(value, result.getLiteral("value").getString());
   }
 
   @Test public void TestSWRLCoreRDFSLiteralMatch()
