@@ -10,7 +10,7 @@ Use JDK 17 and Maven 3.9, with the sibling repositories on `protege-6`. From the
 workspace root:
 
 ```sh
-mvn -B -f swrlapi-project/pom.xml -Pcore,static-analysis clean verify
+mvn -B -f swrlapi-project/pom.xml -Pcore,nullness,static-analysis clean verify
 ```
 
 The reactor supplies current library/engine artifacts. `verify` runs and checks
