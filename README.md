@@ -1,35 +1,39 @@
-## SWRLAPI Integration Tests
+# SWRLAPI integration tests
 
-Integration tests for the [SWRLAPI](https://github.com/protegeproject/swrlapi).
+Public API integration tests for rules, SQWRL queries, OWL reasoning, datatype
+semantics, conversions, rendering and ontology changes. The `protege-6` branch
+tests the **2.1.5-SNAPSHOT / OWLAPI 5.5.1** sibling sources.
 
-#### Building and Running the Tests
+## Run the suite
 
-To build and run the tests you must have the following items installed:
+Use JDK 17 and Maven 3.9, with the sibling repositories on `protege-6`. From their
+workspace root:
 
-+ [Java 11](https://www.oracle.com/java/technologies/downloads/archive/) or later
-+ A tool for checking out a [Git](https://git-scm.com/) repository
-+ Apache's [Maven](https://maven.apache.org/index.html)
-+ A Protégé (5.6.4 or higher) distribution. Download [here](https://protege.stanford.edu/products.php#desktop-protege).
+```sh
+mvn -B -f swrlapi-project/pom.xml -Pcore,static-analysis clean verify
+```
 
-Get a copy of the latest code:
+The reactor supplies current library/engine artifacts. `verify` runs and checks
+Failsafe integration tests; `test` alone does not. The core suite requires no
+Protégé installation, live services or credentials. Reports are in
+`target/failsafe-reports` and logs in `target/logs` in this repository.
 
-    git clone https://github.com/protegeproject/swrlapi-integration-tests.git 
+A focused datatype/reasoner run uses the same source reactor:
 
-Change into the swrlapi-integration-tests directory:
+```sh
+mvn -B -f swrlapi-project/pom.xml -Pcore \
+  -Dtest=LiteralValuesTest,DatatypeRuleTest,DatatypeMembershipTest,OperandTraversalTest,OWL2RLRuleTest \
+  -Dsurefire.failIfNoSpecifiedTests=false \
+  -Dit.test=DatatypeConformanceIT,OWL2RLRemainingRulesIT,DroolsOWLReasonerIT verify
+```
 
-    cd swrlapi-integration-tests 
+Confirm that the selected classes ran and inspect failures, errors and skips.
+The Surefire option permits producer modules without matching unit classes;
+it does not waive the selected integration tests. A focused run supplements the full gate.
+Plugin packaging and actual Protégé GUI checks have separate runbook commands.
 
-Then build and run the tests:
+[Build guide](https://github.com/protegeproject/swrlapi-project/blob/protege-6/README.md) · [Runbook](https://github.com/protegeproject/swrlapi-project/blob/protege-6/ops/runbook.md) · [Roadmap](https://github.com/protegeproject/swrlapi-project/blob/protege-6/ops/roadmap.md)
 
-    mvn verify
+## License
 
-#### License
-
-This software is licensed under the [BSD 2-clause License](https://github.com/protegeproject/swrlapi-integration-tests/blob/master/license.txt).
-
-#### Questions
-
-If you have questions about this software, please go to the main
-Protégé website and subscribe to the [Protégé Developer Support
-mailing list](http://protege.stanford.edu/support.php#mailingListSupport).
-After subscribing, send messages to protege-dev at lists.stanford.edu.
+[BSD 2-Clause](license.txt), copyright Stanford University.
